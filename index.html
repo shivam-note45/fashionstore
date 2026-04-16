@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ridhi Sidhi Fashions | Premium Ethnic & Modern Wear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body { font-family: 'Playfair Display', system-ui, sans-serif; }
+    .hero-bg { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://picsum.photos/id/1015/2000/1200'); background-size: cover; background-position: center; }
+    .product-card { transition: all 0.4s ease; }
+    .product-card:hover { transform: translateY(-12px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    .maroon { color: #800020; }
+    .cream { background-color: #F5F0E8; }
+  </style>
+</head>
+<body class="bg-[#F5F0E8] text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-[#800020] text-white rounded-full flex items-center justify-center text-2xl font-bold">RS</div>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight maroon">Ridhi Sidhi</h1>
+          <p class="text-xs -mt-1 text-gray-500">FASHIONS</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-lg">
+        <a href="#" onclick="showSection('home')" class="hover:maroon transition">Home</a>
+        <a href="#" onclick="showSection('shop')" class="hover:maroon transition">Shop</a>
+        <a href="#" onclick="showSection('about')" class="hover:maroon transition">About</a>
+        <a href="#" onclick="showSection('contact')" class="hover:maroon transition">Contact</a>
+      </div>
+      <div class="flex items-center gap-6">
+        <input id="searchInput" type="text" placeholder="Search products..." 
+               class="border border-gray-300 rounded-full px-5 py-2 w-64 focus:outline-none focus:border-[#800020]">
+        <button onclick="toggleCart()" class="relative">
+          <i class="fa-solid fa-shopping-cart text-2xl hover:maroon"></i>
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-[#800020] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero-bg h-screen flex items-center text-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-6xl md:text-7xl font-bold mb-4">Ridhi Sidhi Fashions</h2>
+      <p class="text-2xl mb-8">Where Tradition Meets Timeless Elegance</p>
+      <p class="max-w-md mx-auto mb-10">Premium ethnic & modern wear for Kids, Women & Men. Crafted with love and finest fabrics.</p>
+      <button onclick="showSection('shop')" 
+              class="bg-white text-[#800020] px-10 py-4 rounded-full text-lg font-semibold hover:bg-[#F5F0E8] transition">
+        Shop Collection
+      </button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12 maroon">Our Collections</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div onclick="filterCategory('kids')" class="cursor-pointer group">
+          <div class="h-96 bg-cover bg-center rounded-3xl overflow-hidden" style="background-image: url('./images/kids.jpg.jpeg')"></div>
+          <h3 class="text-3xl font-semibold mt-6 text-center">Kids Wear</h3>
+        </div>
+        <div onclick="filterCategory('women')" class="cursor-pointer group">
+          <div class="h-96 bg-cover bg-center rounded-3xl overflow-hidden" style="background-image: url('./images/women.jpeg')"></div>
+          <h3 class="text-3xl font-semibold mt-6 text-center">Women's Wear</h3>
+        </div>
+        <div onclick="filterCategory('men')" class="cursor-pointer group">
+          <div class="h-96 bg-cover bg-center rounded-3xl overflow-hidden" style="background-image: url('./images/men.jpg.jpeg')"></div>
+          <h3 class="text-3xl font-semibold mt-6 text-center">Men's Wear</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section id="shop" class="py-20 cream">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between items-center mb-10">
+        <h2 class="text-4xl font-bold maroon">All Products</h2>
+        <select id="sortSelect" onchange="sortProducts()" class="border border-gray-300 rounded-lg px-4 py-2">
+          <option value="default">Sort by: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <!-- Products populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-8 maroon">About Ridhi Sidhi Fashions</h2>
+      <p class="text-lg leading-relaxed">
+        Ridhi Sidhi Fashions brings together the richness of Indian tradition and contemporary style. 
+        We offer premium quality ethnic and modern wear for the entire family — from adorable kids' outfits to elegant women's ensembles and sophisticated men's kurtas.
+      </p>
+      <p class="mt-6 text-lg leading-relaxed">
+        Every piece is crafted with care using the finest fabrics, intricate embroidery, and attention to detail so you look and feel your best on every occasion.
+      </p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-16 cream">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12 maroon">What Our Customers Say</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <p class="italic">"The quality is outstanding! My daughter looked like a princess in her lehenga."</p>
+          <p class="mt-6 font-semibold">- Priya Sharma, Patna</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <p class="italic">"Perfect fit and beautiful embroidery. Fast delivery too!"</p>
+          <p class="mt-6 font-semibold">- Rahul Verma, Siwan</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <p class="italic">"Best ethnic wear collection for men in the region. Highly recommended."</p>
+          <p class="mt-6 font-semibold">- Amit Kumar, Bihar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-8 maroon">Get in Touch</h2>
+      <p class="text-xl mb-6">We'd love to hear from you!</p>
+      <a href="https://wa.me/7004297987" target="_blank"
+         class="inline-flex items-center gap-4 bg-[#25D366] text-white px-10 py-5 rounded-full text-xl font-semibold hover:bg-green-600 transition">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        Chat on WhatsApp: +91 70042 97987
+      </a>
+      <p class="mt-8 text-gray-600">Siwan, Bihar • Open 10 AM - 8 PM</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#800020] text-white py-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <div class="flex justify-center mb-6">
+        <div class="w-12 h-12 bg-white text-[#800020] rounded-full flex items-center justify-center text-3xl font-bold">RS</div>
+      </div>
+      <p class="text-lg">&copy; 2026 Ridhi Sidhi Fashions. All Rights Reserved.</p>
+      <p class="mt-2">Premium Clothing for the Whole Family</p>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar" class="fixed top-0 right-0 h-full w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+    <div class="p-6 border-b flex justify-between items-center">
+      <h3 class="text-2xl font-bold">Your Cart</h3>
+      <button onclick="toggleCart()" class="text-3xl">&times;</button>
+    </div>
+    <div id="cartItems" class="p-6 space-y-6"></div>
+    <div class="p-6 border-t">
+      <div class="flex justify-between text-xl font-semibold mb-6">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button onclick="checkout()" 
+              class="w-full bg-[#800020] text-white py-4 rounded-full text-lg font-semibold hover:bg-black transition">
+        Proceed to Checkout
+      </button>
+      <p class="text-center text-sm text-gray-500 mt-4">or continue shopping</p>
+    </div>
+  </div>
+
+  <script>
+    // Sample Products
+    let products = [
+      { id:1, name:"Floral Printed Kurti", category:"women", price:1299, img:"https://picsum.photos/id/1027/400/500", size:"S,M,L,XL" },
+      { id:2, name:"Maroon Sharara Set", category:"women", price:2499, img:"https://picsum.photos/id/201/400/500", size:"M,L,XL" },
+      { id:3, name:"Embroidered Anarkali", category:"women", price:1899, img:"https://picsum.photos/id/1011/400/500", size:"S,M,L" },
+      { id:4, name:"Georgette Palazzo Suit", category:"women", price:1599, img:"https://picsum.photos/id/133/400/500", size:"S,M,L,XL" },
+
+      { id:5, name:"Cream Silk Kurta Pajama", category:"men", price:2199, img:"https://picsum.photos/id/1036/400/500", size:"M,L,XL,XXL" },
+      { id:6, name:"Maroon Embroidered Kurta", category:"men", price:1799, img:"https://picsum.photos/id/106/400/500", size:"M,L,XL" },
+      { id:7, name:"Festive Bandhgala Set", category:"men", price:3299, img:"https://picsum.photos/id/1074/400/500", size:"L,XL,XXL" },
+      { id:8, name:"Cotton Pathani Suit", category:"men", price:1499, img:"https://picsum.photos/id/1080/400/500", size:"M,L,XL" },
+
+      { id:9, name:"Kids Lehenga Choli", category:"kids", price:999, img:"https://picsum.photos/id/1016/400/500", size:"2-12 Years" },
+      { id:10, name:"Boys Ethnic Kurta Set", category:"kids", price:899, img:"https://picsum.photos/id/201/400/500", size:"3-10 Years" },
+      { id:11, name:"Girls Party Frock", category:"kids", price:1199, img:"https://picsum.photos/id/133/400/500", size:"4-12 Years" },
+      { id:12, name:"Kids Maroon Sherwani", category:"kids", price:1499, img:"https://picsum.photos/id/106/400/500", size:"5-14 Years" }
+    ];
+
+    let cart = [];
+
+    function renderProducts(filteredProducts) {
+      const container = document.getElementById('productsGrid');
+      container.innerHTML = '';
+      filteredProducts.forEach(product => {
+        const div = document.createElement('div');
+        div.className = 'product-card bg-white rounded-3xl overflow-hidden shadow';
+        div.innerHTML = `
+          <img src="${product.img}" class="w-full h-80 object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">${product.name}</h3>
+            <p class="text-[#800020] font-bold mt-2">₹${product.price}</p>
+            <p class="text-sm text-gray-500 mt-1">Sizes: ${product.size}</p>
+            <button onclick="addToCart(${product.id})" 
+                    class="mt-4 w-full bg-[#800020] text-white py-3 rounded-2xl hover:bg-black transition">
+              Add to Cart
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({...product, quantity: 1});
+      }
+      updateCartCount();
+      alert(`${product.name} added to cart!`);
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+      document.getElementById('cartCount').textContent = count;
+    }
+
+    function toggleCart() {
+      const sidebar = document.getElementById('cartSidebar');
+      sidebar.classList.toggle('translate-x-full');
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      container.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-gray-500 py-12">Your cart is empty</p>`;
+        document.getElementById('cartTotal').textContent = '₹0';
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * (item.quantity || 1);
+        total += itemTotal;
+        const div = document.createElement('div');
+        div.className = 'flex gap-4';
+        div.innerHTML = `
+          <img src="${item.img}" class="w-20 h-20 object-cover rounded-xl">
+          <div class="flex-1">
+            <h4 class="font-medium">${item.name}</h4>
+            <p class="text-sm text-gray-500">₹${item.price} × ${item.quantity || 1}</p>
+            <div class="flex items-center gap-3 mt-3">
+              <button onclick="changeQuantity(${index}, -1)" class="w-7 h-7 border rounded">-</button>
+              <span>${item.quantity || 1}</span>
+              <button onclick="changeQuantity(${index}, 1)" class="w-7 h-7 border rounded">+</button>
+              <button onclick="removeFromCart(${index})" class="ml-auto text-red-600 text-sm">Remove</button>
+            </div>
+          </div>
+          <div class="text-right font-semibold">₹${itemTotal}</div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('cartTotal').textContent = `₹${total}`;
+    }
+
+    function changeQuantity(index, change) {
+      cart[index].quantity = (cart[index].quantity || 1) + change;
+      if (cart[index].quantity < 1) cart[index].quantity = 1;
+      renderCart();
+      updateCartCount();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+      updateCartCount();
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      alert("Thank you for shopping with Ridhi Sidhi Fashions!\n\nYour order has been placed (Demo). \n\nWe'll contact you on WhatsApp: +91 70042 97987");
+      cart = [];
+      updateCartCount();
+      toggleCart();
+    }
+
+    function filterCategory(cat) {
+      const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+      renderProducts(filtered);
+      showSection('shop');
+    }
+
+    function sortProducts() {
+      const sortType = document.getElementById('sortSelect').value;
+      let sorted = [...products];
+      if (sortType === 'price-low') sorted.sort((a,b) => a.price - b.price);
+      if (sortType === 'price-high') sorted.sort((a,b) => b.price - a.price);
+      renderProducts(sorted);
+    }
+
+    function showSection(section) {
+      document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+      if (section === 'shop') {
+        document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+      } else if (section === 'about') {
+        document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+      } else if (section === 'contact') {
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Initialize
+    window.onload = () => {
+      renderProducts(products);
+      updateCartCount();
+
+      // Search functionality
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        const filtered = products.filter(p => 
+          p.name.toLowerCase().includes(term)
+        );
+        renderProducts(filtered);
+      });
+    };
+  </script>
+</body>
+</html>
